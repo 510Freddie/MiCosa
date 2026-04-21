@@ -1,0 +1,173 @@
+{
+  "name": "BaseEvent",
+  "description": "Base class attributes for an event in a calendar scheduling application",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique identifier for the scheduled event"
+    },
+    "title": {
+      "type": "string",
+      "description": "Brief title or summary of the event"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of the event"
+    },
+    "startTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The scheduled start date and time in ISO 8601 format"
+    },
+    "endTime": {
+      "type": "string",
+      "format": "date-time",
+      "description": "The scheduled end date and time in ISO 8601 format"
+    },
+    "isAllDay": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flag indicating if the event spans the entire day"
+    },
+    "location": {
+      "type": "string",
+      "description": "Physical location or virtual meeting URL"
+    },
+    "organizerId": {
+      "type": "string",
+      "description": "ID of the user who created or owns the event"
+    },
+    "attendees": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "email"
+      },
+      "description": "List of participant email addresses"
+    },
+    "recurrenceRule": {
+      "type": "string",
+      "description": "Optional iCal RRULE string for repeating events (e.g., 'FREQ=WEEKLY;BYDAY=MO,WE,FR')"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "TENTATIVE",
+        "CONFIRMED",
+        "CANCELLED"
+      ],
+      "default": "CONFIRMED",
+      "description": "Current status of the scheduled event"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the event was originally created"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp when the event was last modified"
+    },
+    "parent": {
+      "type": ["string", "null"],
+      "description": "ID of the parent event or list this event belongs to"
+    },
+    "children": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of IDs of child events or sub-tasks"
+    },
+    "family": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of IDs of related events in the same family or collection"
+    },
+    "projectId": {
+      "type": "string",
+      "description": "ID of the project this item belongs to, for work tracking (e.g. Jira)"
+    },
+    "issueType": {
+      "type": "string",
+      "enum": [
+        "EPIC",
+        "STORY",
+        "TASK",
+        "BUG"
+      ],
+      "description": "The type of work item (e.g. Epic, Story, Task, Bug)"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "HIGHEST",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "LOWEST"
+      ],
+      "default": "MEDIUM",
+      "description": "The priority level of the work item"
+    },
+    "assigneeId": {
+      "type": "string",
+      "description": "ID of the user assigned to complete the work"
+    },
+    "reporterId": {
+      "type": "string",
+      "description": "ID of the user who reported or created the work item"
+    },
+    "storyPoints": {
+      "type": "number",
+      "description": "Estimated effort or complexity points for the work item"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Unique identifier of the attachment in the database"
+          },
+          "filename": {
+            "type": "string",
+            "description": "Name of the uploaded file"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "URL or path to access the attachment"
+          },
+          "mimeType": {
+            "type": "string",
+            "description": "MIME type of the attachment (e.g., 'image/png', 'application/pdf')"
+          },
+          "uploadedAt": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the attachment was added"
+          }
+        },
+        "required": [
+          "id",
+          "url"
+        ]
+      },
+      "description": "List of related files, images, or artifacts attached to the item"
+    }
+  },
+  "required": [
+    "id",
+    "title",
+    "startTime",
+    "endTime",
+    "organizerId"
+  ]
+}
